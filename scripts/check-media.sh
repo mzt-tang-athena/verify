@@ -11,6 +11,10 @@ if ! git -C "$root" rev-parse --git-dir >/dev/null 2>&1; then
     exit 2
 fi
 
+list="$(mktemp)"
+trap 'rm -f "$list"' EXIT
+git -C "$root" ls-files -z > "$list"
+
 while IFS= read -r -d '' path; do
     checked=$((checked + 1))
     case "$path" in
@@ -23,7 +27,7 @@ while IFS= read -r -d '' path; do
             status=1
             ;;
     esac
-done < <(git -C "$root" ls-files -z)
+done < "$list"
 
 if [ "$status" -ne 0 ]; then
     exit 1

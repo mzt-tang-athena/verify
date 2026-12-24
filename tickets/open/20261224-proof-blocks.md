@@ -21,7 +21,7 @@ blocks". It reads only `run.json` and the evidence it lists.
 - Up to three boxed shots per block. Steps with retries and `unproven`
   claims list below the table. Media paths start with `./`.
 
-Needs first, in monkey-tasks: its web lane on verify, and the PR that
+Blocked until these land in monkey-tasks: its web lane on verify, and the PR that
 removes the fixed waits from its web journeys.
 
 ## Acceptance

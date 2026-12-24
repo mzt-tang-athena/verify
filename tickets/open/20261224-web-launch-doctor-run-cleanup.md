@@ -21,7 +21,7 @@ no framework, to test them in CI.
   that verify did not start is refused.
 - Cleanup stops only the pids verify started, never by name.
 
-Needs first, in monkey-tasks: Node 26 in CI.
+Blocked until monkey-tasks runs Node 26 in CI.
 
 ## Acceptance
 

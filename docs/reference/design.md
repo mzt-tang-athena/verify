@@ -176,7 +176,7 @@ export default defineAdapter({
   probes: { row: { describe: "one SQL row as JSON", args: z.object({ sql: z.string() }), run: { argv: ["npx", "tsx", "verify/probe-row.ts"], timeoutS: 10 } } },
   web: {
     build: { argv: ["npm", "run", "build"], timeoutS: 600 },
-    start: { argv: ["npm", "run", "start"], env: { PORT: "{port}", BANK_FEED_TOKEN: "" }, timeoutS: 120 },
+    start: { argv: ["npm", "run", "start"], env: { PORT: "{port}", API_TOKEN: "" }, timeoutS: 120 },
     ready: { path: "/", status: 200, handle: "Budget" },
     fingerprintIgnore: ["data/", ".next/", "build/"],
     basePort: 3300,
@@ -474,7 +474,8 @@ copies the media it names.
 | Exposure | The code is public | None |
 
 verify holds no personal data. Adapters, seeds and journeys live in the
-apps, and the two finance apps stay private. The repo is public.
+apps, and the apps that hold personal data stay private. The repo is
+public.
 
 Structural guards in verify's CI:
 
@@ -522,7 +523,7 @@ hosts are a macOS laptop and a Linux home server with KVM.
 | --- | --- | --- |
 | 0.1 | Node 26 on both hosts. monkey-tasks, monkey-budget and monkey-portfolio CI on Node 26, one PR each. | Each repo's CI and `scripts/gate.sh full` green on Node 26. |
 | 0.2 | monkey-budget and monkey-portfolio set `retries: 0` in their Playwright configs. | 20 repeats of each suite pass. A flake found here gets a root-cause ticket ahead of 0.3. |
-| 0.3 | Create `verify` from project-template, public: gate, sync, CI on Linux and macOS, CodeQL, the media and scrubber guards. | Gate green; a planted PNG outside fixtures fails CI. |
+| 0.3 | Create `verify` from project-template, public: gate, sync, CI on Linux and macOS, CodeQL, the media and scrubber guards. The repo, CodeQL and Linux CI land first; the media guard and macOS CI follow; the scrubber lands with the recorded dumps in 3.1. | Gate green; a planted PNG outside fixtures fails CI. |
 | 0.4 | The schemas, adapter loader, protect check and reporter. | Unit tests: a bad adapter names the field; a `state` path that resolves into `protect` exits 2; `outcomeOf` covers every row of the exit table. |
 | 0.5 | `publish.yml` and the release guide; publish `0.1.0`. | `npm view` from a clean folder shows it; a tag that differs from the version fails the job. |
 

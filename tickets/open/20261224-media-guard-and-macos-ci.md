@@ -4,7 +4,7 @@ created: 2026-12-24
 priority: high
 assignee:
 pr:
-depends: []
+depends: [20261224-create-the-verify-repo]
 ---
 
 ## Spec

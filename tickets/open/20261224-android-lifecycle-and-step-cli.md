@@ -15,8 +15,10 @@ folder grant and `--avd`. Heavy commands (APK build, emulator) run
 under the app checkout's `scripts/heavy.sh`. The emulator lock is
 verify's own, Linux only, and taken after the heavy lock.
 
-Needs first: the heavy lock in project-template, and monkey-tasks on
-that lock.
+Blocked until these land outside this repo: the heavy lock in
+project-template, and monkey-tasks on that lock. The lock move is a
+proposal. If the operator rejects it, heavy commands run under the lock
+the app's own gate takes.
 
 ## Acceptance
 

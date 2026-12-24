@@ -31,8 +31,9 @@ The scrubber test for recorded dumps lands with the dumps, in
 
 - [x] A test script plants a PNG outside the fixture folders and the
       check fails with its path; the same PNG under `fixtures/` passes.
-- [x] `make ci` runs the check, and CI runs it on Linux and macOS.
-- [ ] CI is green on both runners.
+- [x] `make ci` runs the check, and CI runs it on Linux.
+- [x] PR CI is green on Linux. The macOS job runs weekly and on
+      `workflow_dispatch`, not on pull requests.
 
 ## Outcome
 
@@ -43,7 +44,12 @@ path. `scripts/test-check-media.sh` plants every extension in throwaway
 repos and runs on bash 3.2 and bash 5. `make ci` and the `checks` job
 run both.
 
-The new `checks-macos` job runs the media test on the stock shell, then
+The `checks-macos` job lives in `.github/workflows/macos.yml`, on a
+weekly schedule and `workflow_dispatch`. GitHub gave it no runner on two
+PR runs, which would block every merge, so it is off `pull_request`. The
+laptop's macOS gate receipt covers laptop-built PRs and the weekly run
+covers drift. The job fails red and has no alert wiring. It runs the media
+test on the stock shell, then
 puts Homebrew bash, coreutils and gnu-sed first and runs the script
 checks and every script test. The template scripts need bash 4 and GNU
 `date` and `stat`, so a stock macOS shell cannot run them yet. A ticket

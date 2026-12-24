@@ -1,0 +1,38 @@
+name: macos
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks-macos:
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the media check on the stock shell
+        run: /bin/bash scripts/test-check-media.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Put GNU tools first
+        run: |
+          brew install bash coreutils gnu-sed
+          prefix="$(brew --prefix)"
+          {
+            echo "$prefix/bin"
+            echo "$prefix/opt/coreutils/libexec/gnubin"
+            echo "$prefix/opt/gnu-sed/libexec/gnubin"
+          } >> "$GITHUB_PATH"
+      - name: Run the script checks
+        run: make check-secrets check-records check-media check-doc-layout
+      - name: Run the script tests
+        run: >-
+          make test-check-media test-check-records test-check-tickets
+          test-check-doc-layout test-gate test-git-env test-no-comments
+          test-template-sync

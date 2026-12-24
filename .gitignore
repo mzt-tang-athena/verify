@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+*.swp
+.idea/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Worktree runtime file
+.worktree.env
+
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Vale (styles are fetched by vale sync and vale-rules sync, not committed)
+.vale/packages.stamp
+.vale/styles/write-good/
+.vale/styles/MyRules/
+.vale/styles/Readability/

@@ -3,7 +3,7 @@ title: Media guard and macOS CI
 created: 2026-12-24
 priority: high
 assignee: work-laptop
-pr:
+pr: 2
 depends: [20261224-create-the-verify-repo]
 ---
 

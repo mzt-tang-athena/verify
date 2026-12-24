@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Exercise check-media.sh against throwaway git repos.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

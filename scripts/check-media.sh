@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Fail when a tracked image, video or database file sits outside the fixture folders.
 set -euo pipefail
 
 root="${1:-.}"

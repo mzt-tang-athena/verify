@@ -1,0 +1,4 @@
+# Local files copied into each worktree.
+# One literal path per line. Comments and blank lines are ignored.
+# .env.local
+# .env

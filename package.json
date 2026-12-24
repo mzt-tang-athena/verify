@@ -1,0 +1,10 @@
+{
+  "name": "verify",
+  "private": true,
+  "scripts": {
+    "dev:lint": "vale-rules sync && make lint-docs"
+  },
+  "devDependencies": {
+    "@mzt-tang-athena/vale-rules": "^0.1.0"
+  }
+}

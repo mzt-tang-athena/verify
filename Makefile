@@ -1,13 +1,19 @@
 include template.mk
 
-.PHONY: lint lint-docs ci deps ensure-vale sync-styles hooks
+.PHONY: lint lint-docs ci deps ensure-vale sync-styles hooks check-media test-check-media
 
 lint: sync-styles lint-docs
 lint-docs:
 	vale $(DOCS_MD)
 
-ci: check-secrets check-records check-doc-layout test-check-doc-layout deps ensure-vale \
-	sync-packages sync-styles lint-docs
+ci: check-secrets check-records check-media test-check-media check-doc-layout \
+	test-check-doc-layout deps ensure-vale sync-packages sync-styles lint-docs
+
+check-media:
+	@scripts/check-media.sh
+
+test-check-media:
+	@bash scripts/test-check-media.sh
 
 deps:
 	npm ci

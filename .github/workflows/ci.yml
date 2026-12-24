@@ -41,6 +41,8 @@ jobs:
         run: scripts/check-records.sh
       - name: Check the ticket move
         run: scripts/check-tickets.sh
+      - name: Check for media files outside the fixtures
+        run: make check-media test-check-media
       - name: Check the docs layout
         run: make check-doc-layout test-check-doc-layout
 

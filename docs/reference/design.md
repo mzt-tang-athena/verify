@@ -485,6 +485,16 @@ Structural guards in verify's CI:
   path in a recorded dump.
 - The template's `check-secrets.sh` runs in the gate.
 
+PR CI runs on Linux only. GitHub did not give the `macos-latest` job a
+runner on two PR runs, and a required job that never starts blocks every
+merge. The macOS path is covered two ways:
+
+- A PR built on the laptop carries the laptop's macOS gate receipt.
+- The `macos` workflow runs the same script checks and tests every week
+  and on `workflow_dispatch`. It fails red and sends no alert, because the
+  repo is public and the home server's ntfy is tailnet-only. The home
+  server watches the scheduled run.
+
 ## Determinism rules the tool enforces
 
 | Rule | Where |
@@ -523,7 +533,7 @@ hosts are a macOS laptop and a Linux home server with KVM.
 | --- | --- | --- |
 | 0.1 | Node 26 on both hosts. monkey-tasks, monkey-budget and monkey-portfolio CI on Node 26, one PR each. | Each repo's CI and `scripts/gate.sh full` green on Node 26. |
 | 0.2 | monkey-budget and monkey-portfolio set `retries: 0` in their Playwright configs. | 20 repeats of each suite pass. A flake found here gets a root-cause ticket ahead of 0.3. |
-| 0.3 | Create `verify` from project-template, public: gate, sync, CI on Linux and macOS, CodeQL, the media and scrubber guards. The repo, CodeQL and Linux CI land first; the media guard and macOS CI follow; the scrubber lands with the recorded dumps in 3.1. | Gate green; a planted PNG outside fixtures fails CI. |
+| 0.3 | Create `verify` from project-template, public: gate, sync, CI on Linux, a weekly macOS run, CodeQL, the media and scrubber guards. The repo, CodeQL and Linux CI land first; the media guard and macOS CI follow; the scrubber lands with the recorded dumps in 3.1. | Gate green; a planted PNG outside fixtures fails CI. |
 | 0.4 | The schemas, adapter loader, protect check and reporter. | Unit tests: a bad adapter names the field; a `state` path that resolves into `protect` exits 2; `outcomeOf` covers every row of the exit table. |
 | 0.5 | `publish.yml` and the release guide; publish `0.1.0`. | `npm view` from a clean folder shows it; a tag that differs from the version fails the job. |
 

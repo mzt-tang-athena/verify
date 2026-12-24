@@ -29,13 +29,22 @@ The media guard and the macOS CI job follow in
 
 ## Acceptance
 
-- [ ] The repo is public, with every setting above read back.
-- [ ] `scripts/check-doc-layout.sh` prints `docs: ok`.
-- [ ] `make lint-docs` passes.
-- [ ] `scripts/check-tickets.sh --strict` passes.
-- [ ] `scripts/gate.sh full` passes.
+- [x] The repo is public, with every setting above read back.
+- [x] `scripts/check-doc-layout.sh` prints `docs: ok`.
+- [x] `make lint-docs` passes.
+- [x] `scripts/check-tickets.sh --strict` passes.
+- [x] `scripts/gate.sh full` passes.
 - [ ] CI is green on the PR's first run.
 
 ## Outcome
 
-(filled in before moving to done/)
+The repo is public with the org's settings and the "main stays put"
+ruleset. A README-only seed went to main, and PR 1 brought the rest.
+The first sync took 26 shared files from project-template, and the
+template's other files came over as "Use this template" gives them.
+The design is `docs/reference/design.md`, and its ADR is
+`20261224-one-verify-package`. The 12 tickets for this repo sit in
+`tickets/open/`. The CI result is in PR 1's Proof.
+
+CodeQL default setup is on with no languages yet, because main holds
+only the README. It picks up the languages when code reaches main.

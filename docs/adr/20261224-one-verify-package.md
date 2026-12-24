@@ -33,10 +33,11 @@ before verify's first release.
 The daily run alerts through ntfy, the channel the home server already
 uses.
 
-Two parts remain proposals:
+The heavy-job lock moves into project-template, because every gate needs
+it before packages install. The operator accepted this on 2026-12-24.
 
-- **Proposed:** the heavy-job lock moves into project-template, because
-  every gate needs it before packages install.
+One part remains a proposal:
+
 - **Proposed:** each app keeps its journeys beside its adapter, not in
   its verify skill folder.
 

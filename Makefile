@@ -1,13 +1,13 @@
 include template.mk
 
-.PHONY: lint lint-docs ci deps ensure-vale sync-styles hooks check-media test-check-media
+.PHONY: lint lint-docs ci deps ensure-vale sync-styles hooks check-media test-check-media test-worktree-setup
 
 lint: sync-styles lint-docs
 lint-docs:
 	vale $(DOCS_MD)
 
 ci: check-secrets check-records check-media test-check-media check-doc-layout \
-	test-check-doc-layout deps ensure-vale sync-packages sync-styles lint-docs
+	test-check-doc-layout test-worktree-setup deps ensure-vale sync-packages sync-styles lint-docs
 
 check-media:
 	@scripts/check-media.sh
@@ -28,3 +28,6 @@ hooks:
 
 sync-styles:
 	npx vale-rules sync
+
+test-worktree-setup:
+	@bash scripts/test-worktree-setup.sh

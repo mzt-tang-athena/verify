@@ -45,6 +45,8 @@ jobs:
         run: make check-media test-check-media
       - name: Check the docs layout
         run: make check-doc-layout test-check-doc-layout
+      - name: Test the worktree setup
+        run: make test-worktree-setup
 
   docs:
     needs: checks
